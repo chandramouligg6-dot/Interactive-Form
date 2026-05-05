@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Form | Validation Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h1>📝 Interactive Registration</h1>
+      <p>Please fill in the details below. All fields are required unless marked optional.</p>
+
+      <form id="userForm" novalidate>
+        <!-- Full Name -->
+        <div class="input-group">
+          <label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g., John Doe">
+          <div class="error-message" id="nameError"></div>
+        </div>
+
+        <!-- Email Address -->
+        <div class="input-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="input-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number">
+          <div class="error-message" id="phoneError"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" name="password" placeholder="Minimum 6 characters">
+          <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="input-group">
+          <label for="confirmPassword">Confirm Password *</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password">
+          <div class="error-message" id="confirmError"></div>
+        </div>
+
+        <!-- Age (optional + custom validation) -->
+        <div class="input-group">
+          <label for="age">Age (optional)</label>
+          <input type="number" id="age" name="age" placeholder="18+ recommended" min="1" max="120">
+          <div class="error-message" id="ageError"></div>
+          <small>Optional, but if entered must be between 1 and 120.</small>
+        </div>
+
+        <!-- Terms checkbox -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" name="terms">
+          <label for="terms">I agree to the <a href="#">Terms & Conditions</a> *</label>
+          <div class="error-message" id="termsError"></div>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" id="submitBtn">Register Now</button>
+
+        <!-- Global message area (success/error summary) -->
+        <div id="formMessage" class="form-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
